@@ -1,63 +1,26 @@
-# Engineering Projects – Energy Systems and Simulation
+# Energy Systems Modeling & Thermodynamic Simulation
 
-This repository showcases computational engineering projects and simulation studies focused on thermal energy systems, thermodynamic cycle analysis, and building energy performance.
-
-As a Mechanical Engineering undergraduate at **Mersin University**, my work focuses on energy efficiency, computational modeling, and numerical simulation of thermo-fluid systems.
+This repository contains computational models, thermodynamic cycle analyses, and energy simulation workflows developed during my B.Sc. in Mechanical Engineering.
 
 ---
 
-## 1. MATLAB – Thermodynamic & Economic Analysis of a Cogeneration (CHP) System
+## 1. High-Efficiency Combined Heat and Power (CHP) Cogeneration Plant
+**Tools:** `MATLAB` | `NIST REFPROP (refpropm)` | `Python`
 
-This project presents a steady-state thermodynamic and techno-economic model of a steam-turbine Combined Heat and Power (CHP) system developed in **MATLAB** coupled with the **NIST REFPROP (`refpropm`)** fluid property library.
+Thermodynamic state-point modeling, energy/exergy balance calculations, and operating cost-benefit analysis of a high-efficiency cogeneration plant. The model evaluates hourly profit (`TL/h`) and energy utilization factor (`%`) across varying turbine inlet temperatures (`K`) under both **actual efficiency** and **isentropic efficiency** conditions.
 
-The simulation evaluates an 11-state Rankine-based cogeneration cycle incorporating a two-stage extraction turbine, a process heater, a throttling valve, and a mixing chamber. Beyond ideal cycle assumptions, the model accounts for real-world component irreversibilities and operational economics.
+### Key Results & Parametric Analysis
 
-### Key Methodology & Analyses
-* **Automated State-Point & Phase Evaluation:** Calculates enthalpy, entropy, and vapor quality across 11 cycle states, programmatically distinguishing between compressed liquid, saturated mixture, and superheated vapor phases.
-* **Irreversibility Modeling:** Incorporates realistic isentropic efficiencies ($\eta_{\text{turb}} = 0.75$, $\eta_{\text{pump}} = 0.75$) for both turbine stages and feedwater pumps.
-* **Performance Metrics:** Computes net power generation ($\dot{W}_{\text{net}}$), process heat output ($\dot{Q}_{\text{process}}$), boiler thermal input ($\dot{Q}_{\text{boiler}}$), and the overall **Energy Utilization Factor ($\epsilon_u$)**:
-  $$\epsilon_u = \frac{\dot{W}_{\text{net}} + \dot{Q}_{\text{process}}}{\dot{Q}_{\text{boiler}}}$$
-* **Techno-Economic Assessment:** Evaluates natural gas fuel consumption ($\eta_{\text{boiler}} = 90\%$, $\text{LHV} = 34.5\text{ MJ/m}^3$) and grid electricity tariffs to determine net hourly operational savings compared to standalone process heat generation.
+| Actual Efficiency Case | Isentropic Efficiency Case |
+| :---: | :---: |
+| ![Profit & Utilization - Actual Efficiency](chp_profit_utilization_actual.png) | ![Profit & Utilization - Isentropic Efficiency](chp_profit_utilization_isentropic.png) |
 
-**Tools & Concepts:**
-* MATLAB & NIST REFPROP (`refpropm`)
-* Cogeneration (CHP) Cycle Modeling
-* First-Law Energy Balance & Isentropic Efficiency
-* Techno-Economic Feasibility Analysis
+* **Parametric Sweep:** Evaluates system performance across inlet temperatures ranging from `673 K` to `1073 K`.
+* **Thermodynamic & Economic Coupling:** Integrates real-fluid properties via NIST REFPROP to compute net power output, thermal recovery, utilization ratio, and hourly operating profit.
 
 ---
 
-## 2. EnergyPlus – Building Thermal Load & Energy Simulation
+## 2. Single-Zone Building Thermal Load Simulation
+**Tools:** `EnergyPlus 26.1`
 
-This project investigates the dynamic thermal behavior and HVAC energy demand of a building model using **EnergyPlus**.
-
-Starting from a baseline single-zone thermal model, parametric modifications were conducted by adjusting weather/climate boundary conditions, infiltration rates, and internal operating parameters to quantify their impact on annual and hourly heating and cooling loads.
-
-### Key Methodology & Analyses
-* **Thermal Zone & Envelope Modeling:** Evaluates heat transfer across building envelope components under varying boundary conditions.
-* **Parametric Sensitivity:** Analyzes how changes in climate data, outdoor air infiltration, and thermal schedules shift peak heating and cooling energy demands.
-* **Load Profile Evaluation:** Generates simulation outputs to assess building energy performance and identify efficiency improvement opportunities.
-
-**Tools & Concepts:**
-* EnergyPlus
-* Dynamic Building Energy Modeling (BEM)
-* Heating & Cooling Load Calculation
-* Parametric Climate & Infiltration Sensitivity
-
----
-
-## 3. Technical & Research Interests
-
-* Thermodynamic Modeling & Optimization of Energy Systems
-* Building Energy Simulation & Thermal Management
-* Computational Thermo-Fluid Dynamics
-* Numerical Simulation & Engineering Software Development
-
----
-
-## Contact
-
-**Berfin Balaman**  
-Mechanical Engineering Student | Mersin University  
-* [GitHub](https://github.com/Berfinbalaman)
-* [LinkedIn](https://www.linkedin.com/in/berfin-balaman-802223365)
+Dynamic building energy model (`proje 1.idf`) simulating thermal loads, air infiltration, and internal occupancy/equipment schedules for a single-zone structure.
